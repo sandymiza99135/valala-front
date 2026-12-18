@@ -1,0 +1,162 @@
+<div class="mt-32 mb-20 details" *ngIf="product">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-12 gap-10">
+
+      <div class="col-span-12 lg:col-span-7 xl:col-span-8">
+        <h1 class="text-4xl font-bold text-gray-900 mb-6">{{product.name}}</h1>
+
+        <div class="mb-10">
+          <div *ngIf="product.discount_label"
+            class="inline-block bg-red-600 text-white px-3 py-1 rounded-lg font-bold mb-4 animate-bounce">
+            {{product.discount_label}} DE RÉDUCTION
+          </div>
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl mb-4 bg-gray-50 border border-gray-100">
+            <img class="w-full h-[580px] transition-opacity duration-300" [src]="selectedImage" alt="Produit">
+          </div>
+
+          <div class="flex gap-4 overflow-x-auto pb-2" *ngIf="product.images?.length > 1">
+            <img *ngFor="let img of product.images" [src]="img.image_url" (click)="selectedImage = img.image_url"
+              class="w-24 h-24 rounded-2xl cursor-pointer border-4 transition-all object-cover"
+              [class.border-orange-500]="selectedImage === img.image_url"
+              [class.border-transparent]="selectedImage !== img.image_url">
+          </div>
+        </div>
+
+        <div *ngIf="product.is_flexible"
+          class="bg-orange-50 p-8 rounded-3xl border-2 border-orange-100 mb-10 animate__animated animate__fadeIn">
+          <div class="flex justify-between items-end mb-6">
+            <div>
+              <h5 class="text-2xl font-black text-orange-900 mb-1">Personnalisez votre offre</h5>
+              <p class="text-orange-700">Choisissez <strong>{{product.flex_slots}} articles</strong> pour activer la
+                remise</p>
+            </div>
+            <div class="bg-white px-4 py-2 rounded-2xl shadow-sm border border-orange-200">
+              <span class="text-2xl font-black text-orange-600">{{selectedFlexItems.length}}</span>
+              <span class="text-gray-400 font-bold mx-1">/</span>
+              <span class="text-gray-500 font-bold">{{product.flex_slots}}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div *ngFor="let item of product.pack_contents" (click)="toggleFlexSelection(item)"
+              class="group flex items-center gap-4 p-4 bg-white rounded-2xl border-2 cursor-pointer transition-all hover:shadow-md"
+              [class.border-orange-500]="isItemSelected(item)" [class.bg-orange-50]="isItemSelected(item)">
+              <div class="w-20 h-20 rounded-xl overflow-hidden bg-gray-100">
+                <img [src]="item.image_url"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform">
+              </div>
+              <div class="flex-grow">
+                <p class="font-bold text-gray-800 mb-0">{{item.name}}</p>
+                <p class="text-sm font-semibold text-orange-600">€{{item.price}}</p>
+              </div>
+              <mat-icon [class.text-orange-500]="isItemSelected(item)" class="text-gray-200">
+                {{ isItemSelected(item) ? 'check_circle' : 'add_circle' }}
+              </mat-icon>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm">
+          <h5 class="text-2xl font-bold mb-4 flex items-center gap-2">
+            <mat-icon class="text-orange-500">description</mat-icon> Détails du produit
+          </h5>
+          <p class="text-gray-600 text-lg leading-relaxed">{{product.description}}</p>
+        </div>
+      </div>
+
+      <div class="col-span-12 lg:col-span-5 xl:col-span-4 bloc-price">
+        <div class="sticky top-28">
+          <div class="bg-white rounded-[2rem] shadow-2xl border border-gray-100 overflow-hidden">
+
+            <div class="bg-gray-900 text-white p-10 text-center relative overflow-hidden">
+              <div class="relative z-10">
+                <div *ngIf="savings > 0"
+                  class="text-gray-500 line-through text-2xl mb-1 animate__animated animate__fadeInDown">
+                  €{{ totalOriginalPrice | number:'1.2-2' }}
+                </div>
+                <div class="text-7xl font-black tracking-tighter mb-2">
+                  €{{ (product.is_flexible ? currentPackPrice : product.price) | number:'1.2-2' }}
+                </div>
+                <div *ngIf="savings > 0"
+                  class="inline-block bg-green-500 text-gray-900 px-4 py-1 rounded-full text-sm font-black uppercase">
+                  Économie : €{{ savings | number:'1.2-2' }}
+                </div>
+              </div>
+              <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-orange-500/10 rounded-full"></div>
+            </div>
+
+            <div class="p-6 space-y-4 border-b">
+
+              <div class="flex items-center p-3 bg-green-50 rounded-lg gap-4">
+                <div class="bg-green-500 text-white p-2 rounded-full flex items-center justify-center">
+                  <mat-icon class="scale-90">redeem</mat-icon>
+                </div>
+                <div>
+                  <div class="font-bold text-green-800">1 Achat = 1 Don</div>
+                  <div class="text-xs text-green-600">Contribuez directement à nos projets sociaux</div>
+                </div>
+              </div>
+
+              <div class="flex items-center p-3 bg-blue-50 rounded-lg gap-4">
+                <div class="bg-blue-500 text-white p-2 rounded-full flex items-center justify-center">
+                  <mat-icon class="scale-90">bolt</mat-icon>
+                </div>
+                <div>
+                  <div class="font-bold text-blue-800">Relais Express</div>
+                  <div class="text-xs text-blue-600">Livraison sécurisée sous 24h/48h</div>
+                </div>
+              </div>
+
+              <div class="flex items-center p-3 bg-indigo-50 rounded-lg gap-4 border border-indigo-100">
+                <div class="bg-indigo-500 text-white p-2 rounded-full flex items-center justify-center">
+                  <mat-icon class="scale-90">local_shipping</mat-icon>
+                </div>
+                <div>
+                  <div class="font-bold text-indigo-800">Coût de livraison</div>
+                  <div class="text-xs text-indigo-600">Selon le tarif du transporteur du point relais</div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="p-8 space-y-3">
+              <button (click)="addToCart()"
+                [disabled]="product.is_flexible && selectedFlexItems.length !== product.flex_slots"
+                class="w-full bg-orange-500 hover:bg-orange-600 disabled:bg-gray-200 disabled:text-gray-400 text-white py-4 rounded-2xl font-bold text-lg shadow-lg shadow-orange-200 flex items-center justify-center gap-3 transition-all active:scale-95">
+                <mat-icon>shopping_basket</mat-icon>
+                {{ (product.is_flexible && selectedFlexItems.length !== product.flex_slots) ? 'Choisir vos articles' :
+                'Ajouter au panier' }}
+              </button>
+
+              <button (click)="goToCart()"
+                class="w-full bg-white border-2 border-gray-100 hover:border-gray-200 text-gray-700 py-4 rounded-2xl font-bold flex items-center justify-center gap-3 transition-all">
+                <mat-icon class="text-gray-400">shopping_cart</mat-icon>
+                Voir mon panier
+              </button>
+
+              <div class="grid grid-cols-2 gap-3 mt-4">
+                <button (click)="goToProducts()"
+                  class="flex flex-col items-center justify-center p-3 border border-gray-100 rounded-2xl hover:bg-gray-50 transition-colors group">
+                  <mat-icon class="text-gray-400 group-hover:text-orange-500 mb-1">grid_view</mat-icon>
+                  <span class="text-xs font-bold text-gray-600">Autres produits</span>
+                </button>
+
+                <button (click)="contactAssociation()"
+                  class="flex flex-col items-center justify-center p-3 border border-gray-100 rounded-2xl hover:bg-gray-50 transition-colors group">
+                  <mat-icon class="text-gray-400 group-hover:text-green-500 mb-1">chat_bubble_outline</mat-icon>
+                  <span class="text-xs font-bold text-gray-600">Contact asso</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center gap-4 p-4 bg-gray-50 rounded-2xl text-gray-500">
+            <mat-icon class="text-green-500">verified</mat-icon>
+            <p class="text-xs font-medium m-0">Paiement 100% sécurisé & Impact solidaire certifié</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

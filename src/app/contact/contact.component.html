@@ -1,0 +1,174 @@
+<div class="pt-20 pb-20 bg-gradient-to-br from-gray-50 to-gray-100 contact-cont">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-12 gap-8 lg:gap-12">
+
+      <!-- Formulaire de contact -->
+      <div class="contact__form col-span-12 lg:col-span-7">
+        <div class="bg-white rounded-2xl shadow-xl p-8 lg:p-12">
+          <div class="mb-10">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4">
+              Parlons de votre projet
+            </h2>
+            <p class="text-lg text-gray-600">
+              Notre équipe d'experts vous répondra dans les plus brefs délais.
+              Partagez-nous vos besoins et transformons vos idées en réalité.
+            </p>
+          </div>
+
+          <!-- Messages de statut -->
+          <div *ngIf="statusMessage" [ngClass]="{
+                 'bg-green-50 text-green-800 border-green-200': statusType === 'success',
+                 'bg-red-50 text-red-800 border-red-200': statusType === 'error'
+               }" class="mb-6 p-4 rounded-lg flex items-center gap-3 border">
+            <mat-icon>{{ statusType === 'success' ? 'check_circle' : 'error' }}</mat-icon>
+            <span>{{ statusMessage }}</span>
+          </div>
+
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                  Votre nom complet *
+                </label>
+                <input type="text" formControlName="name" placeholder="Jean Dupont"
+                  class="w-full border border-gray-300 p-4 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                  [ngClass]="{'border-red-500': isFieldInvalid('name')}" />
+                <div *ngIf="isFieldInvalid('name')" class="text-red-500 text-sm mt-1">
+                  Le nom est requis
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                  Numéro de téléphone *
+                </label>
+                <input type="tel" formControlName="phone" placeholder="+261 34 00 000 00"
+                  class="w-full border border-gray-300 p-4 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                  [ngClass]="{'border-red-500': isFieldInvalid('phone')}" />
+                <div *ngIf="isFieldInvalid('phone')" class="text-red-500 text-sm mt-1">
+                  Le téléphone est requis
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                Adresse email *
+              </label>
+              <input type="email" formControlName="email" placeholder="votre.email@exemple.com"
+                class="w-full border border-gray-300 p-4 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                [ngClass]="{'border-red-500': isFieldInvalid('email')}" />
+              <div *ngIf="isFieldInvalid('email')" class="text-red-500 text-sm mt-1">
+                <span *ngIf="contactForm.get('email')?.errors?.['required']">L'email est requis</span>
+                <span *ngIf="contactForm.get('email')?.errors?.['email']">Email invalide</span>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                Sujet de votre demande *
+              </label>
+              <input type="text" formControlName="subject" placeholder="Ex: Demande d'information sur vos services"
+                class="w-full border border-gray-300 p-4 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                [ngClass]="{'border-red-500': isFieldInvalid('subject')}" />
+              <div *ngIf="isFieldInvalid('subject')" class="text-red-500 text-sm mt-1">
+                Le sujet est requis
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">
+                Décrivez-nous votre projet *
+              </label>
+              <textarea formControlName="message" rows="5"
+                placeholder="Parlez-nous de vos besoins, objectifs et attentes..."
+                class="w-full border border-gray-300 p-4 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition resize-none"
+                [ngClass]="{'border-red-500': isFieldInvalid('message')}"></textarea>
+              <div *ngIf="isFieldInvalid('message')" class="text-red-500 text-sm mt-1">
+                Le message est requis (minimum 10 caractères)
+              </div>
+            </div>
+
+            <button type="submit" [disabled]="contactForm.invalid"
+              class="mt-3 px-4 py-3 btn btn-primary d-flex align-items-center gap-2">
+              <mat-icon class="text-white">send</mat-icon>
+              Envoyer
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Informations de contact -->
+      <div class="col-span-12 lg:col-span-5">
+        <div class="bg-gradient-to-br from-gray-900 to-gray-800 text-white rounded-2xl p-8 lg:p-10 shadow-2xl h-full">
+          <h3 class="text-3xl font-bold mb-3">Contactez-nous</h3>
+          <p class="text-gray-300 mb-12">
+            Nous sommes à votre écoute pour répondre à toutes vos questions
+          </p>
+
+          <div class="space-y-8">
+            <!-- Téléphone -->
+            <div class="flex gap-5">
+              <div
+                class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+                <mat-icon class="text-white">phone</mat-icon>
+              </div>
+              <div class="flex-1">
+                <h4 class="font-semibold text-lg mb-2">Téléphone</h4>
+                <a href="tel:+261340000000" class="text-gray-300 hover:text-purple-400 transition block">
+                  +33 6 26 41 43 54
+                </a>
+                <!-- <a href="tel:+261340000001" class="text-gray-300 hover:text-purple-400 transition block mt-1">
+                  +33 6 26 41 43 54
+                </a> -->
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="flex gap-5">
+              <div
+                class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+                <mat-icon class="text-white">email</mat-icon>
+              </div>
+              <div class="flex-1">
+                <h4 class="font-semibold text-lg mb-2">Email</h4>
+                <a href="mailto:contact@exemple.mg" class="text-gray-300 hover:text-purple-400 transition block">
+                  vii.asso.mada@gmail.com
+                </a>
+                <!-- <a href="mailto:info@exemple.mg" class="text-gray-300 hover:text-purple-400 transition block mt-1">
+                  info@exemple.mg
+                </a> -->
+              </div>
+            </div>
+
+            <!-- Adresse -->
+            <div class="flex gap-5">
+              <div
+                class="flex-shrink-0 w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+                <mat-icon class="text-white">place</mat-icon>
+              </div>
+              <div class="flex-1">
+                <h4 class="font-semibold text-lg mb-2">Adresse</h4>
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                  class="text-gray-300 hover:text-purple-400 transition">
+                  100 avenue Arthur Rimbaud ,<br />
+                  Méru, France, 60110
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Horaires -->
+          <!-- <div class="mt-12 pt-8 border-t border-gray-700">
+            <h4 class="font-semibold text-lg mb-3">Horaires d'ouverture</h4>
+            <div class="space-y-2 text-gray-300">
+              <p>Lundi - Vendredi: 08h00 - 18h00</p>
+              <p>Samedi: 09h00 - 13h00</p>
+              <p>Dimanche: Fermé</p>
+            </div>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

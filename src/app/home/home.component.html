@@ -1,0 +1,208 @@
+<section class="ll-hero">
+  <!-- Carousel Bootstrap en fond -->
+  <div id="heroCarousel" class="carousel slide ll-hero-carousel" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="assets/images/home_background.jpg" class="d-block w-100 hero-slide-img" alt="Slide 1">
+      </div>
+      <div class="carousel-item">
+        <img src="assets/images/education.jpg" class="d-block w-100 hero-slide-img" alt="Slide 2">
+      </div>
+      <div class="carousel-item">
+        <img src="assets/images/vestimentaire.jpeg" class="d-block w-100 hero-slide-img" alt="Slide 3">
+      </div>
+      <div class="carousel-item">
+        <img src="assets/images/maternite.jpeg" class="d-block w-100 hero-slide-img" alt="Slide 4">
+      </div>
+    </div>
+
+    <!-- Indicateurs -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true"
+        aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+    </div>
+  </div>
+
+  <!-- Overlay sombre -->
+  <div class="ll-hero-overlay"></div>
+
+  <!-- Contenu centré par-dessus -->
+  <div class="container text-center ll-hero-content">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-10 col-lg-8 animate-fade-up">
+        <h1 class="display-3 fw-bold text-white mb-4">
+          VALALA IRAY IFANAPAHANA : <br>
+          <span class="text-warn custom-te">« Une seule sauterelle que l'on partage »</span>
+        </h1>
+        <p class="lead text-white mb-5 shadow-text">
+          Inspirés par la solidarité malgache, nous agissons pour qu'aucun enfant ne soit laissé de côté à
+          Belo-sur-Tsiribihina.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mb-5">
+          <a (click)="goToDon()" class="btn btn-lg px-5 btn-custom-don py-3 fw-bold">FAIRE UN DON</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-white">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <h2 class="fw-bold display-6 mb-4">Notre Identité & Nos Valeurs</h2>
+        <p class="text-dark leading-relaxed text-justify mb-4">
+          Notre nom tire sa source d'une expression traditionnelle malgache symbolisant la <strong>solidarité
+            absolue</strong> : lorsque les ressources sont rares, on partage afin que chacun reçoive sa part.
+        </p>
+        <div class="p-4 bg-light border-start border-4 border-success rounded-3 mb-4">
+          <h5 class="fw-bold italic">Un héritage humain et familial</h5>
+          <p class="text-muted mb-0">
+            « Cette association est née en hommage à la mémoire d'un père qui nous a enseigné l'importance de l'unité et
+            du don sincère. Aujourd'hui, cet esprit continue de vivre à travers nos actions. »
+          </p>
+        </div>
+        <p class="text-muted italic">"Mieux vaut partager peu que se diviser pour beaucoup."</p>
+      </div>
+      <div class="col-lg-5">
+        <img src="assets/images/staff.jpg" class="img-fluid rounded-4 shadow" alt="Équipe Valala">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ll-service-area py-5 bg-light">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold display-6">Nos Domaines d'Intervention</h2>
+      <p class="text-muted">Nos actions se concentrent sur les EPP de <strong>Bereketa</strong> ,
+        <strong>Avaradrova</strong> et enfants du quartier Soatsihoky à Belo-sur-Tsiribihina.
+      </p>
+      <div class="warn-line mx-auto"></div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="ll-service-card border-warn-active">
+          <div id="carouseleducation" class="carousel slide card-img-wrapper" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="assets/images/education.jpg" class="d-block w-100" alt="Éducation 1">
+              </div>
+              <div class="carousel-item">
+                <img src="assets/images/education.jpeg" class="d-block w-100" alt="Éducation 2">
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouseleducation"
+              data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouseleducation"
+              data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="card-content p-4">
+            <div class="icon-box"><mat-icon>school</mat-icon></div>
+            <h3 class="h5 fw-bold">Accès à l'Éducation</h3>
+            <p class="text-muted">Fourniture de matériel scolaire essentiel et appui logistique pour transformer la
+              motivation en réussite scolaire.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="ll-service-card">
+          <div class="card-img-wrapper">
+            <img src="assets/images/vestimentaire.jpeg" alt="Dignité">
+          </div>
+          <div class="card-content p-4">
+            <div class="icon-box"><mat-icon>favorite</mat-icon></div>
+            <h3 class="h5 fw-bold">Dignité & Matériel</h3>
+            <p class="text-muted">Distribution de vêtements et de <strong>claquettes</strong> pour que chaque enfant
+              aille à l'école avec confiance et dignité.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="ll-service-card">
+          <div class="card-img-wrapper">
+            <img src="assets/images/maternite.jpeg" alt="Maternité">
+          </div>
+          <div class="card-content p-4">
+            <div class="icon-box"><mat-icon>local_hospital</mat-icon></div>
+            <h3 class="h5 fw-bold">Soutien à la Maternité</h3>
+            <p class="text-muted">CSBII Belo-sur-Tsiribihina "Centre de Santé de Base niveau II"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ll-process-area bg-dark py-5 text-white">
+  <div class="container text-center py-4">
+    <h2 class="mb-5 fw-bold">Notre Impact depuis 2023</h2>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-6 col-lg-3">
+        <div class="counter-box animate-fade-up">
+          <h2 class="text-warn fw-bold">+1500</h2>
+          <p class="small text-uppercase tracking-wider">Articles distribués<br>(Vêtements & Claquettes)</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="counter-box animate-fade-up">
+          <h2 class="text-warn fw-bold">2</h2>
+          <p class="small text-uppercase tracking-wider">Écoles soutenues<br>(Bereketa & Avaradrova)</p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="counter-box animate-fade-up">
+          <h2 class="text-warn fw-bold">1</h2>
+          <p class="small text-uppercase tracking-wider">Quartier Soutenu<br>(Soatsioky)</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="counter-box animate-fade-up">
+          <h2 class="text-warn fw-bold">1</h2>
+          <p class="small text-uppercase tracking-wider">Jeune fille<br>Soutenue intégralement</p>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="counter-box animate-fade-up">
+          <h2 class="text-warn fw-bold">100%</h2>
+          <p class="small text-uppercase tracking-wider">Engagement bénévolat<br>& Transparence</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="help-card donor-card text-white p-5 rounded-4 shadow">
+          <h3 class="fw-bold">Accompagnement Individuel</h3>
+          <p>Nous finançons le loyer, les vêtements et la scolarité d'une jeune fille pour sécuriser son avenir.</p>
+          <button (click)="goToDon()" class="btn btn-light text-primary fw-bold mt-3">Soutenir son parcours</button>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="help-card volunteer-card text-white p-5 rounded-4 shadow">
+          <h3 class="fw-bold">Devenir Bénévole</h3>
+          <p>Donnez de votre temps pour l'organisation de nos évènements locaux et agissez sur le terrain.</p>
+          <button class="btn btn-light text-success fw-bold mt-3" (click)="goToBenevol()">REJOINDRE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

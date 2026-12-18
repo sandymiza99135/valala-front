@@ -1,0 +1,46 @@
+<div class="payment-container">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">{{ label }}</h2>
+    <div class="amount-badge shadow-sm">{{ subtotal }} €</div>
+  </div>
+
+  <div class="shipping-section mb-4 p-3 rounded-4 bg-light border">
+    <h5 *ngIf="type != 'don'" class="mb-3 d-flex align-items-center">
+      <i class="fas fa-shipping-fast me-2 text-primary"></i>
+      Adresse de livraison
+    </h5>
+
+    <div class="row g-2">
+      <div *ngIf="type != 'don'" class="col-12">
+        <input type="text" name="address" class="form-control custom-input" placeholder="Adresse complète (N°, rue...)"
+          [(ngModel)]="address">
+      </div>
+      <div *ngIf="type != 'don'" class="col-12">
+        <input type="tel" class="form-control custom-input" placeholder="Téléphone (pour le transporteur)"
+          [(ngModel)]="phone" name="phone">
+      </div>
+    </div>
+  </div>
+
+  <div class="separator">PAIEMENT SÉCURISÉ</div>
+
+  <!-- <div class="method-section mb-4">
+    <label class="form-label small fw-bold text-muted">Carte bancaire</label>
+    <ngx-stripe-card [options]="cardOptions" class="form-control shadow-sm mb-3 pt-3 pb-3">
+    </ngx-stripe-card>
+
+    <button (click)='pay()' class="btn-stripe-link w-100" id="submit" [disabled]="isLoading || !isAddressValid()">
+      <span class="btn-content" *ngIf="!isLoading">
+        Payer avec
+        <img src="assets/images/link.png" alt="Link" class="link-logo-img">
+      </span>
+      <span *ngIf="isLoading" class="spinner-border spinner-border-sm"></span>
+    </button>
+  </div>
+
+  <div class="separator">OU</div> -->
+
+  <div class="method-section">
+    <div id="paypal-button-container"></div>
+  </div>
+</div>

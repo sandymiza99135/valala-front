@@ -1,0 +1,112 @@
+
+.payment-container {
+  max-width: 500px;
+  margin: 150px auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.amount-badge {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #635bff; // Couleur Stripe
+  margin-bottom: 1rem;
+}
+
+.btn-stripe-link {
+  width: 100%;
+  background-color: #00d66f; // Couleur officielle Link
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+  margin-top: 15px;
+
+  &:hover {
+    background-color: #00b35d;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.link-logo {
+  height: 20px;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 20px 0;
+  color: #8898aa;
+  font-size: 14px;
+
+  &::before, &::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e6ebf1;
+  }
+  
+  &::before { margin-right: 10px; }
+  &::after { margin-left: 10px; }
+}
+
+.method-section {
+  margin-bottom: 15px;
+}
+
+.btn-stripe-link {
+  width: 100%;
+  background-color: rgb(244, 244, 234); // Vert Link officiel
+  color: black;
+  border: none !important;
+  padding: 12px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  margin-top: 15px;
+
+  &:hover {
+    color: #fff;
+    background-color: #00b35d;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px; // Espace entre le texte et le logo
+}
+
+.link-logo-img {
+  height: 22px; // Ajustez selon la proportion de votre image PNG
+  width: auto;
+  display: block;
+}
+
+/* Optionnel : ajout d'un petit effet de brillance au survol */
+.btn-stripe-link:active {
+  transform: translateY(1px);
+}

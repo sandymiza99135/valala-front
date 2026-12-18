@@ -1,0 +1,125 @@
+$bg-creme: #d3e0ec;
+$green-assoc: #2D5F2E;
+$blue-action: #007BFF;
+$primary-green: #2D5F2E;
+$primary-blue: #007BFF;
+
+.user-actions-sidebar {
+    .cart-badge-sidebar {
+        position: absolute;
+        top: -5px;
+        right: -10px;
+        background-color: #dc3545;
+        color: white;
+        font-size: 0.7rem;
+        padding: 2px 6px;
+        border-radius: 50px;
+        font-weight: bold;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .hover-effect {
+        cursor: pointer;
+        transition: background 0.2s;
+        &:hover {
+            background-color: rgba(0,0,0,0.05);
+        }
+    }
+}
+
+.submenu {
+    transition: max-height 0.3s ease-in-out;
+}
+
+.transition-icon {
+    transition: transform 0.3s ease;
+    &.rotated {
+        transform: rotate(180deg);
+    }
+}
+
+.btn-green-sidebar {
+    background-color: $green-assoc;
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.2s;
+    &:hover { background-color: darken($green-assoc, 5%); color: white; }
+}
+
+.btn-blue-sidebar {
+    background-color: $blue-action;
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.2s;
+    &:hover { background-color: darken($blue-action, 5%); color: white; }
+}
+
+.menu-item {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    
+    .nav-link {
+        transition: all 0.3s ease;
+        &:hover {
+            opacity: 1 !important;
+            color: $green-assoc !important;
+        }
+    }
+}
+
+.submenu-container {
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    background-color: rgba(0, 0, 0, 0.02);
+    border-radius: 8px;
+    &.is-open {
+        margin-bottom: 10px;
+    }
+}
+
+.active-link {
+    color: $green-assoc !important;
+    opacity: 1 !important;
+    font-weight: bold !important;
+    border-left: 4px solid $green-assoc;
+    padding-left: 10px !important;
+}
+// =============================================
+// BOUTONS AUTH
+// =============================================
+.btn-green {
+  background-color: $primary-green;
+  color: white;
+  border-radius: 8px;
+  border: 1.5px solid $primary-green;
+  transition: background 0.2s, transform 0.15s;
+
+  &:hover {
+    background-color: darken($primary-green, 8%);
+    color: white;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-outline-green {
+  background-color: transparent;
+  color: $primary-green;
+  border-radius: 8px;
+  border: 1.5px solid $primary-green;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+
+  &:hover {
+    background-color: rgba($primary-green, 0.07);
+    color: $primary-green;
+    transform: translateY(-1px);
+  }
+}

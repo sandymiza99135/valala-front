@@ -1,0 +1,79 @@
+<div class="mt-32 mb-20 px-4">
+  <div class="container mx-auto max-w-6xl">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <div>
+        <span class="text-orange-600 font-bold uppercase tracking-widest text-sm">Rejoignez l'aventure</span>
+        <h1 class="text-5xl font-black text-gray-900 mt-4 mb-6">Besoin de bras, de cœurs et de sourires.</h1>
+        <p class="text-lg text-gray-600 leading-relaxed mb-8">
+          Vous avez un peu de temps ? Une compétence particulière ? Ou simplement l'envie d'aider ?
+          Laissez-nous vos coordonnées et nous vous rappellerons pour discuter ensemble de la mission qui vous
+          ressemble.
+        </p>
+
+        <div class="space-y-4">
+          <div class="flex items-center gap-4 p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+            <div class="bg-orange-100 p-2 rounded-lg text-orange-600"><mat-icon>coffee</mat-icon></div>
+            <p class="font-medium text-gray-700 m-0">Une rencontre conviviale pour faire connaissance</p>
+          </div>
+          <div class="flex items-center gap-4 p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+            <div class="bg-blue-100 p-2 rounded-lg text-blue-600"><mat-icon>schedule</mat-icon></div>
+            <p class="font-medium text-gray-700 m-0">Zéro engagement forcé, vous donnez selon vos envies</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-2xl border border-gray-50">
+        <h2 class="text-2xl font-bold mb-8 text-gray-800">Devenir bénévole</h2>
+
+        <form (submit)="submitForm()" class="space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-2">Nom complet</label>
+              <input type="text" [(ngModel)]="contact.full_name" name="name"
+                class="w-full bg-gray-50 border-none rounded-xl p-4 focus:ring-2 focus:ring-orange-500"
+                placeholder="Jean Dupont">
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-2">Téléphone</label>
+              <input type="tel" [(ngModel)]="contact.phone" name="phone"
+                class="w-full bg-gray-50 border-none rounded-xl p-4 focus:ring-2 focus:ring-orange-500"
+                placeholder="06 00 00 00 00">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-2">Email</label>
+            <input type="email" [(ngModel)]="contact.email" name="email"
+              class="w-full bg-gray-50 border-none rounded-xl p-4 focus:ring-2 focus:ring-orange-500"
+              placeholder="jean@exemple.com">
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-2">Ce qui vous intéresse</label>
+            <select [(ngModel)]="contact.interest_area" name="interest"
+              class="w-full bg-gray-50 border-none rounded-xl p-4 focus:ring-2 focus:ring-orange-500">
+              <option value="terrain">Distribution des kits ou des aides à Madagascar</option>
+              <option value="evenement">Participation à des évènements en cours</option>
+              <option value="evenement">Création des évènements</option>
+              <option value="autre">Autre chose !</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-2">Un petit mot pour nous ? (Optionnel)</label>
+            <textarea [(ngModel)]="contact.message" name="message" rows="3"
+              class="w-full bg-gray-50 border-none rounded-xl p-4 focus:ring-2 focus:ring-orange-500"
+              placeholder="Dites-nous en plus..."></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full bg-success hover:bg-green-600 text-white py-5 rounded-2xl font-black text-lg transition-all shadow-lg shadow-orange-100 flex items-center justify-center gap-3">
+            Envoyer ma demande <mat-icon>send</mat-icon>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>

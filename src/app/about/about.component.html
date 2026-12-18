@@ -1,0 +1,116 @@
+<div class="about-container">
+
+  <div class="pt-24 pb-28 bg-white">
+    <div class="container">
+      <div class="flex flex-wrap items-center gap-16">
+
+        <div class="w-full lg:w-1/2 lg:pr-8 about__content animate-fade-in animate-delay-1">
+          <div class="about-eyebrow">Notre Engagement</div>
+
+          <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight text-gray-900 mb-8">
+            VALALA IRAY IFANAPAHANA :
+            <span class="text-green-700 italic block mt-1">Éduquer pour l'avenir</span>.
+          </h1>
+
+          <p class="mb-6 text-lg text-gray-700 leading-relaxed text-justify">
+            Née d'un engagement sincère en faveur des enfants les plus vulnérables, notre association a vu le jour
+            officiellement en <strong>septembre 2023</strong>.
+            Face aux besoins grandissants, nous avons choisi d'agir de manière structurée et pérenne.
+          </p>
+
+          <div class="about-citation">
+            <p>
+              « Une partie des enfants orphelins que nous accompagnons sont issus de familles durement touchées par
+              l'insécurité liée aux dahalo à Belo sur Tsiribihina. »
+            </p>
+          </div>
+
+          <p class="mb-8 text-gray-700 leading-relaxed text-justify">
+            Depuis 2025, la situation sécuritaire s'est nettement améliorée, permettant un climat plus stable pour la
+            reconstruction des familles et la reprise de la scolarité des enfants.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-10">
+            <div class="stat-card border-green-600 animate-fade-in animate-delay-2">
+              <h2 class="text-green-700">2023</h2>
+              <h6 class="text-gray-400">Fondation</h6>
+            </div>
+            <div class="stat-card border-blue-600 animate-fade-in animate-delay-3">
+              <h2 class="text-blue-700">Belo</h2>
+              <h6 class="text-gray-400">Zone d'action</h6>
+            </div>
+            <div class="stat-card border-orange-500 animate-fade-in animate-delay-4">
+              <h2 class="text-orange-600">Impact</h2>
+              <h6 class="text-gray-400">Concret</h6>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-5/12 mt-12 lg:mt-0 animate-fade-in animate-delay-2">
+          <div class="relative group">
+            <div class="about__img-decoration"></div>
+            <div class="about__img-wrapper">
+              <img src="assets/images/staff.jpg" alt="L'équipe Valala Iray Ifanapahana" class="team-photo"
+                style="filter: none; transform: none;" />
+
+              <div class="about__img-badge">
+                <span class="badge-indicator"></span>
+                <div>
+                  <div class="badge-text">Association active</div>
+                  <div class="badge-sub">Depuis septembre 2023</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <div class="py-24 team-section-bg">
+    <div class="container">
+
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="about-eyebrow" style="justify-content: center;">Notre Équipe</div>
+        <h2 class="text-4xl font-bold text-gray-900 mt-2">Des cœurs engagés</h2>
+        <p class="text-gray-500 mt-4 leading-relaxed">
+          Fidèle à son slogan, l'association privilégie la proximité, l'écoute et l'impact concret sur le terrain.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+
+        <div *ngFor="let member of teamMembers" class="team-member group animate-fade-in" [ngClass]="member.delayClass">
+
+          <div class="relative overflow-hidden rounded-2xl h-[400px]">
+
+            <img [src]="member.image" [alt]="member.name"
+              class="team-photo absolute inset-0 w-full h-full object-cover" />
+
+            <div class="member-name-rest">
+              <h4>{{ member.name }}</h4>
+              <span>{{ member.role }}</span>
+            </div>
+
+            <div class="member-overlay">
+              <h3>{{ member.name }}</h3>
+              <p>{{ member.role }}</p>
+              <div class="social-links">
+                <a [href]="member.facebook" class="social-btn" aria-label="Facebook">
+                  <i class="bi bi-facebook"></i>
+                </a>
+                <a [href]="member.whatsapp" class="social-btn" aria-label="WhatsApp">
+                  <i class="bi bi-whatsapp"></i>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

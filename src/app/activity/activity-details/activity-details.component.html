@@ -1,0 +1,99 @@
+<div class="detail-container" *ngIf="activity">
+  <header class="detail-hero d-flex align-items-center justify-content-center text-center"
+    [style.backgroundImage]="'linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url(' + (selectedMedia?.thumbnail || 'assets/placeholder.jpg') + ')'">
+    <div class="container">
+      <div class="hero-content animate-fade-up">
+        <span class="badge rounded-pill px-4 py-2 mb-3 text-uppercase shadow-lg"
+          [ngClass]="{'bg-success': activity.statut === 'terminé', 'bg-primary': activity.statut === 'prevue', 'bg-warning': activity.statut === 'en_cours'}">
+          {{ activity.statut }}
+        </span>
+        <h1 class="display-2 fw-bold text-white mb-4">{{ activity.titre }}</h1>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+          <button class="btn btn-light btn-circle shadow-sm" (click)="share('facebook')" title="Facebook">
+            <a href="https://web.facebook.com/profile.php?id=61552151189611" class="social-btn">
+              <mat-icon>facebook</mat-icon>
+            </a>
+          </button>
+          <button class="btn btn-light btn-circle shadow-sm" (click)="share('whatsapp')" title="WhatsApp">
+            <i class="fa fa-whatsapp text-success"></i>
+          </button>
+          <button class="btn btn-light btn-circle shadow-sm" (click)="copyLink()" title="Copier le lien">
+            <i class="fa fa-link-45deg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container py-5 mt-n5 propos">
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-8 animate-fade-up">
+        <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm content-card">
+
+          <section class="mb-5">
+            <h2 class="fw-bold mb-4">À propos de cette action</h2>
+            <p class="description-text text-secondary" [innerHTML]="formatText(activity.description)"></p>
+          </section>
+
+          <hr class="my-5 opacity-10">
+
+          <section>
+            <h2 class="fw-bold mb-4">Galerie Médias
+              <span class="badge bg-light text-dark border ms-2 small">{{ mediaList.length }}</span>
+            </h2>
+
+            <div class="main-preview-container mb-4 rounded-4 shadow-lg overflow-hidden" *ngIf="selectedMedia">
+              <img *ngIf="isImage()" [src]="selectedMedia.url" class="preview-img" alt="Vue agrandie">
+
+              <video *ngIf="isVideo()" [src]="selectedMedia.url" class="preview-video w-100" controls
+                preload="metadata"></video>
+
+              <div class="preview-overlay p-3 d-flex justify-content-between align-items-center">
+                <span class="text-white small fw-bold">
+                  <i [ngClass]="isVideo() ? 'bi bi-play-circle' : 'bi bi-camera'" class="me-2"></i>
+                  {{ isVideo() ? 'Vidéo' : 'Photo' }}
+                </span>
+                <button class="btn btn-sm btn-light rounded-pill px-3" (click)="downloadMedia()">
+                  <i class="bi bi-download me-2"></i>Télécharger
+                </button>
+              </div>
+            </div>
+
+            <div class="row g-3 justify-content-center">
+              <div class="col-4 col-md-3 col-lg-2" *ngFor="let media of mediaList">
+                <div class="gallery-thumb rounded-3 overflow-hidden shadow-sm position-relative"
+                  [class.active-thumb]="selectedMedia?.url === media.url" (click)="setPreview(media)">
+                  <img [src]="media.thumbnail" class="img-fluid thumb-img" alt="Miniature">
+                  <div *ngIf="media.type === 'video'" class="video-badge-overlay">
+                    <i class="bi bi-play-fill"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="sticky-top" style="top: 2rem;">
+          <div class="card border-0 rounded-4 shadow-sm p-4 text-center">
+            <h5 class="fw-bold mb-3">Soutenir & Partager</h5>
+            <p class="text-muted small">Partagez cette action pour nous aider à toucher plus de monde.</p>
+            <div class="d-grid gap-2">
+              <button class="btn btn-outline-primary rounded-pill py-2" (click)="share('facebook')">
+                <mat-icon>facebook</mat-icon>Facebook
+              </button>
+              <button class="btn btn-outline-success rounded-pill py-2" (click)="share('whatsapp')">
+                <i class="bi bi-whatsapp me-2"></i>WhatsApp
+              </button>
+              <button class="btn btn-light border rounded-pill py-2" (click)="copyLink()">
+                <i class="bi bi-link-45deg me-2"></i>Copier le lien
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

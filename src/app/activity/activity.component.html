@@ -1,0 +1,70 @@
+<div class="container main-activities-grid">
+
+  <div class="d-flex justify-content-end mb-3">
+
+    <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" (click)="showFilters = !showFilters">
+      <i class="bi" [ngClass]="showFilters ? 'bi-funnel-fill' : 'bi-funnel'"></i>
+      {{ showFilters ? 'Masquer les filtres' : 'Afficher les filtres' }}
+    </button>
+  </div>
+
+  <div class="filter-section mb-4 animate fadeIn" *ngIf="showFilters">
+    <div class="filter-wrapper d-flex justify-content-center flex-wrap gap-2 py-3">
+      <button class="filter-chip" [class.active]="statusFilter === 'tous'" (click)="setFilter('tous')">
+        <i class="bi bi-grid-fill me-2"></i>Tout voir
+      </button>
+      <button class="filter-chip" [class.active]="statusFilter === 'prevue'" (click)="setFilter('prevue')">
+        <i class="bi bi-calendar-event me-2"></i>Événements à venir
+      </button>
+      <button class="filter-chip" [class.active]="statusFilter === 'terminé'" (click)="setFilter('terminé')">
+        <i class="bi bi-check-circle-fill me-2"></i>Actions réalisées
+      </button>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-12 col-md-6 col-lg-4" *ngFor="let act of activities">
+      <div class="card h-100 border-0 shadow-sm hover-card bg-white">
+
+        <div (click)='goToDetails(act.id)' class="position-relative overflow-hidden rounded-top-4">
+          <div class="status-badge">
+            <span [ngClass]="{
+              'bg-success': act.statut === 'terminé',
+              'bg-primary': act.statut === 'prevue',
+              'bg-warning': act.statut === 'en_cours'
+            }" class="badge rounded-pill px-3 py-2 text-uppercase shadow-sm">
+              {{ act.statut || 'Activité' }}
+            </span>
+          </div>
+          <img [src]="act.selectedImage ? act.selectedImage : 'assets/avatar.png'" class="card-img-top activity-img"
+            alt="Image de l'activité">
+        </div>
+
+        <div class="card-body p-4">
+          <div class="text-primary small fw-bold mb-2">
+            <i class="bi bi-calendar3 me-1"></i> {{ act.date_activite | date:'dd/MM/yyyy' }}
+            <span class="text-muted mx-2">|</span>
+            <i class="bi bi-geo-alt me-1"></i> {{ act.lieu }}
+          </div>
+          <h5 class="card-title fw-bold text-dark mb-2">{{ act.titre }}</h5>
+          <p class="card-text text-secondary mb-3 line-clamp">{{ act.description }}</p>
+
+          <div class="gallery-wrapper d-flex gap-2 mb-2">
+            <div *ngFor="let img of act.processedImages | slice:0:4; let last = last" class="mini-gallery-item"
+              (click)="act.selectedImage = img">
+              <img [src]="img" class="rounded-3 shadow-sm thumb-img" [class.active-thumb]="act.selectedImage === img">
+              <div *ngIf="last && act.images.length > 4" class="more-photos-overlay rounded-3">
+                +{{ act.images.length - 4 }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-5">
+    <app-pagination [currentPage]="currentPage" [totalPages]="totalPages" (pageChanged)="onPageChange($event)">
+    </app-pagination>
+  </div>
+</div>

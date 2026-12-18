@@ -1,0 +1,47 @@
+$orange-primary: #f97316; // Orange Tailwind 500
+$orange-dark: #ea580c;    // Orange Tailwind 600
+
+.bg-orange-500 { background-color: $orange-primary; }
+.hover\:bg-orange-600:hover { background-color: $orange-dark; }
+.text-orange-500 { color: $orange-primary; }
+.text-orange-600 { color: $orange-dark; }
+.border-orange-500 { border-color: $orange-primary !important; }
+
+.shadow-orange-200 {
+  box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.3);
+}
+
+.container {
+  max-width: 1280px;
+}
+
+// Animation du bouton quand il est désactivé
+button:disabled {
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+// Style spécifique pour la sélection
+.bg-orange-50 {
+  background-color: #fffaf0;
+}
+
+// Effet de transition fluide pour les prix
+.text-7xl {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+// Responsive
+@media (max-width: 1024px) {
+  .sticky {
+    position: static !important;
+    margin-top: 2rem;
+  }
+}
+.details{
+  margin-top: 150px;
+}
+.bloc-price {
+  margin-top: 50px;
+}

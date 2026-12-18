@@ -1,0 +1,35 @@
+.custom-mat-field {
+  display: block;
+  ::ng-deep {
+    .mat-form-field-wrapper { padding-bottom: 0.5em; }
+    .mat-chip-list-wrapper {
+      gap: 5px;
+      .mat-chip {
+        min-height: 24px;
+        font-size: 11px;
+        background-color: #e8f5e9;
+        color: #2e7d32;
+      }
+    }
+  }
+}
+
+.image-add-box:hover {
+  background-color: #e9ecef !important;
+  border-color: #198754 !important;
+  color: #198754;
+}
+
+.img-thumbnail {
+  border-radius: 8px;
+  border: 2px solid #eee;
+}
+
+.animate__fadeIn {
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

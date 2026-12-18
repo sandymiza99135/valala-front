@@ -1,0 +1,97 @@
+// .loading-container {
+//   position: fixed;
+//   top: 0;
+//   left: 0;
+//   width: 100%;
+//   height: 100%;
+//   display: flex;
+//   flex-direction: column;
+//   justify-content: center;
+//   align-items: center;
+//   background-color: rgba(255, 255, 255, 0.7); /* Fond semi-transparent */
+//   z-index: 9999; /* Toujours au-dessus */
+// }
+
+// Variables de couleurs Valala
+$color-primary: #E11D48; // Rouge
+$color-secondary: #9F1239; // Orange/Jaune
+
+.modern-loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.9); // Fond blanc semi-transparent
+  backdrop-filter: blur(5px); // Floute l'arrière-plan (très moderne)
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; // Toujours au dessus de tout
+}
+
+.loader-content {
+  text-align: center;
+
+  .morphing-shape {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    background: linear-gradient(45deg, $color-primary, $color-secondary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2.5rem;
+    font-weight: bold;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; // Forme organique
+    animation: morph 3s ease-in-out infinite alternate;
+    box-shadow: 0 10px 30px rgba($color-primary, 0.3);
+
+    .inner-icon {
+      animation: pulse-icon 1.5s ease-in-out infinite;
+    }
+  }
+}
+
+.loading-text-container {
+  .main-text {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+  }
+
+  .dots-container {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: $color-primary;
+      border-radius: 50%;
+      animation: bounce 0.6s infinite alternate;
+
+      &:nth-child(2) { animation-delay: 0.2s; background: $color-secondary; }
+      &:nth-child(3) { animation-delay: 0.4s; }
+    }
+  }
+}
+
+// ANIMATIONS
+@keyframes morph {
+  0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+@keyframes pulse-icon {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes bounce {
+  to { transform: translateY(-10px); opacity: 0.5; }
+}

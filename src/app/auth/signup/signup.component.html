@@ -1,0 +1,146 @@
+<div class="valala-login" [style.background-image]="'url(assets/images/login-bg.jpg)'">
+  <div class="overlay"></div>
+
+  <div class="container min-h-screen flex items-center justify-center p-4">
+    <div class="login-card">
+
+      <!-- ==============================
+           PANNEAU FORMULAIRE (gauche)
+      ============================== -->
+      <div class="form-panel">
+        <form #signupForm="ngForm" (ngSubmit)="onRegister(signupForm)" novalidate>
+
+          <h1 class="form-title">Créer un compte</h1>
+          <p class="form-sub">Devenez membre de notre grande famille.</p>
+
+          <!-- Nom complet -->
+          <div class="input-group">
+            <label class="label-custom" for="name">Nom complet</label>
+            <div class="input-wrapper" [class.has-error]="nameFld.invalid && nameFld.touched">
+              <mat-icon>person_outline</mat-icon>
+              <input #nameFld="ngModel" name="name" id="name" [(ngModel)]="registerData.name" type="text"
+                placeholder="Votre nom complet" required minlength="2" autocomplete="name" />
+            </div>
+            <span class="field-error" *ngIf="nameFld.invalid && nameFld.touched">
+              Le nom est requis (min. 2 caractères).
+            </span>
+          </div>
+
+          <!-- Email -->
+          <div class="input-group">
+            <label class="label-custom" for="email">E-mail</label>
+            <div class="input-wrapper" [class.has-error]="emailFld.invalid && emailFld.touched">
+              <mat-icon>mail_outline</mat-icon>
+              <input #emailFld="ngModel" name="email" id="email" [(ngModel)]="registerData.email" type="email"
+                placeholder="votre@email.com" required email autocomplete="email" />
+            </div>
+            <span class="field-error" *ngIf="emailFld.invalid && emailFld.touched">
+              Veuillez saisir une adresse e-mail valide.
+            </span>
+          </div>
+
+          <!-- Mot de passe -->
+          <div class="input-group">
+            <label class="label-custom" for="password">Mot de passe</label>
+            <div class="input-wrapper" [class.has-error]="passwordFld.invalid && passwordFld.touched">
+              <mat-icon>lock_outline</mat-icon>
+              <input #passwordFld="ngModel" name="password" id="password" [(ngModel)]="registerData.password"
+                [type]="showPassword ? 'text' : 'password'" placeholder="••••••••" required minlength="8"
+                autocomplete="new-password" />
+              <button type="button" class="password-toggle" (click)="showPassword = !showPassword"
+                [attr.aria-label]="showPassword ? 'Masquer' : 'Afficher'">
+                <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+            </div>
+            <!-- Indicateur de force -->
+            <div class="password-strength" *ngIf="registerData.password.length > 0">
+              <div class="strength-bar">
+                <div class="strength-fill" [style.width.%]="passwordStrength.score * 25"
+                  [ngClass]="passwordStrength.class"></div>
+              </div>
+              <span class="strength-label" [ngClass]="passwordStrength.class">
+                {{ passwordStrength.label }}
+              </span>
+            </div>
+            <span class="field-error" *ngIf="passwordFld.invalid && passwordFld.touched">
+              Le mot de passe doit contenir au moins 8 caractères.
+            </span>
+          </div>
+
+          <!-- Confirmation -->
+          <div class="input-group">
+            <label class="label-custom" for="password2">Confirmation</label>
+            <div class="input-wrapper"
+              [class.has-error]="password2Fld.touched && registerData.password !== registerData.passwordConfirmation">
+              <mat-icon>verified_user</mat-icon>
+              <input #password2Fld="ngModel" name="password2" id="password2"
+                [(ngModel)]="registerData.passwordConfirmation" [type]="showPassword ? 'text' : 'password'"
+                placeholder="Confirmez votre mot de passe" required autocomplete="new-password" />
+            </div>
+            <span class="field-error"
+              *ngIf="password2Fld.touched && registerData.password !== registerData.passwordConfirmation">
+              Les mots de passe ne correspondent pas.
+            </span>
+          </div>
+
+          <!-- CGU -->
+          <div class="flex items-start mb-6 mt-2">
+            <label class="checkbox-container">
+              <input type="checkbox" name="terms" [(ngModel)]="termsAccepted" required>
+              <span class="checkmark"></span>
+              <span class="text-xs sm:text-sm text-gray-600">
+                J'accepte les <a href="#" class="link-primary font-bold">Conditions Générales</a>.
+              </span>
+            </label>
+          </div>
+
+          <!-- Bouton -->
+          <button class="btn-submit" type="submit" [disabled]="isLoading || !termsAccepted">
+            <span *ngIf="!isLoading">S'inscrire</span>
+            <span *ngIf="isLoading" class="btn-loader">
+              <mat-icon class="spin">autorenew</mat-icon>
+              Inscription...
+            </span>
+          </button>
+
+        </form>
+
+        <!-- Pied -->
+        <div class="form-footer">
+          <p>Déjà un compte ?
+            <a routerLink="/auth/login" class="link-primary font-bold">Se connecter</a>
+          </p>
+          <a [routerLink]="['/']" class="back-home">
+            <mat-icon>keyboard_backspace</mat-icon> Retour à l'accueil
+          </a>
+        </div>
+      </div>
+
+      <!-- ==============================
+           PANNEAU HÉRO (droite)
+      ============================== -->
+      <div class="hero-panel">
+
+        <a [routerLink]="['']" class="hero-logo-link">
+          <img src="assets/images/logo.png" alt="Logo Valala" />
+        </a>
+
+        <div class="hero-body">
+          <span class="hero-tag">Rejoindre · Madagascar</span>
+          <h2 class="hero-title">
+            Mpirahalahy <em>mianala</em>...
+          </h2>
+          <p class="hero-desc">
+            Rejoignez une communauté où l'effort est partagé et l'impact est démultiplié.
+            <br><br>
+            <strong style="color: rgba(180,240,180,0.9);">Valala iray ifanapahana.</strong>
+          </p>
+        </div>
+
+        <span class="hero-footer">Ensemble, nous allons plus loin.</span>
+
+      </div>
+
+    </div>
+  </div>
+</div>

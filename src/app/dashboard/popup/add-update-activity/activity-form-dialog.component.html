@@ -1,0 +1,161 @@
+<h2 mat-dialog-title class="text-success fw-bold border-bottom pb-2">
+  {{ isEditMode ? 'Modifier l\'activité' : 'Créer une nouvelle activité' }}
+</h2>
+
+<mat-dialog-content class="pt-3">
+  <form #activityForm="ngForm">
+
+    <div class="form-group-custom mb-3">
+      <label class="fw-bold text-secondary small text-uppercase">Titre de l'activité</label>
+      <input type="text" class="form-control" name="titre" [(ngModel)]="newActivity.titre" required
+        placeholder="Ex: Assemblée Générale">
+    </div>
+
+    <div class="form-group-custom mb-3">
+      <label class="fw-bold text-secondary small text-uppercase">Description</label>
+      <textarea class="form-control" name="description" [(ngModel)]="newActivity.description" rows="3"></textarea>
+    </div>
+
+    <div class="form-group-custom mb-3">
+      <label class="fw-bold text-secondary small text-uppercase">Lieu</label>
+      <input type="text" class="form-control" name="lieu" [(ngModel)]="newActivity.lieu" required
+        placeholder="Tamatave">
+    </div>
+
+    <div class="form-group-custom mb-4">
+      <label class="fw-bold text-secondary small text-uppercase">Type d'activité</label>
+      <select class="form-select" name="statut" [(ngModel)]="newActivity.statut" required>
+        <option value="" disabled selected>Sélectionner le type</option>
+        <option value="terminé">Actions réalisées</option>
+        <option value="prevue">Évènement à venir</option>
+      </select>
+    </div>
+
+    <div class="form-group-custom mb-4">
+      <label class="fw-bold text-secondary small text-uppercase">Date de l'événement</label>
+      <input type="date" class="form-control" name="date" [(ngModel)]="newActivity.date_activite" required>
+    </div>
+
+    <div class="form-group-custom mb-4">
+      <label class="fw-bold text-secondary small text-uppercase mb-2">
+        Médias (Images & Vidéos)
+        <span *ngIf="getVisibleMedia().length > 0" class="badge bg-primary ms-2">
+          {{ getVisibleMedia().length }}
+        </span>
+        <span *ngIf="getDeletedMedia().length > 0" class="badge bg-danger ms-1">
+          {{ getDeletedMedia().length }} supprimé(s)
+        </span>
+      </label>
+
+      <div class="upload-container border rounded p-3 bg-light" (click)="fileInput.click()" style="cursor: pointer;">
+        <input type="file" (change)="onFileSelected($event)" accept="image/*,video/*" class="d-none" #fileInput
+          multiple>
+
+        <div *ngIf="getVisibleMedia().length === 0" class="text-center py-3">
+          <mat-icon class="text-primary" style="font-size: 48px; width: 48px; height: 48px;">cloud_upload</mat-icon>
+          <p class="mb-0 fw-bold">Cliquez pour ajouter des photos ou vidéos</p>
+          <small class="text-muted">JPG, PNG, MP4, MOV acceptés</small>
+        </div>
+
+        <!-- ✅ MÉDIAS VISIBLES (non supprimés) -->
+        <div *ngIf="getVisibleMedia().length > 0" class="d-flex flex-wrap gap-2">
+          <div *ngFor="let media of getVisibleMedia(); let i = index" class="position-relative thumb-container"
+            (click)="$event.stopPropagation()">
+
+            <span class="badge position-absolute top-0 start-0 m-1"
+              [ngClass]="isExistingMedia(media) ? 'bg-info' : 'bg-success'" style="font-size: 9px; z-index: 5;">
+              {{ isExistingMedia(media) ? 'Existant' : 'Nouveau' }}
+            </span>
+
+            <span class="badge bg-dark position-absolute bottom-0 start-0 m-1" style="font-size: 9px; z-index: 5;">
+              <mat-icon style="font-size: 12px; width: 12px; height: 12px; vertical-align: middle;">
+                {{ isVideo(media) ? 'videocam' : 'image' }}
+              </mat-icon>
+            </span>
+
+            <div *ngIf="isVideo(media)" class="position-relative">
+              <video [src]="media.url" class="rounded border shadow-sm thumb-media"
+                style="filter: brightness(0.8);"></video>
+              <div class="position-absolute top-50 start-50 translate-middle" style="pointer-events: none;">
+                <mat-icon class="text-white" style="font-size: 32px; width: 32px; height: 32px; opacity: 0.9;">
+                  play_circle_outline
+                </mat-icon>
+              </div>
+            </div>
+
+            <img *ngIf="!isVideo(media)" [src]="media.url" class="rounded border shadow-sm thumb-media">
+
+            <button type="button" class="btn-remove"
+              (click)="$event.stopPropagation(); removeMedia(imagesBase64.indexOf(media))" title="Supprimer ce média"
+              style="position: absolute; top: -10px; right: -10px; z-index: 10;">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+
+          <div class="add-more d-flex align-items-center justify-content-center border rounded bg-white thumb-media">
+            <div class="text-center">
+              <mat-icon class="text-primary">add_circle_outline</mat-icon>
+              <small class="d-block text-muted" style="font-size: 10px;">Ajouter</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ SECTION MÉDIAS SUPPRIMÉS (avec option de restauration) -->
+      <div *ngIf="getDeletedMedia().length > 0" class="mt-3 p-3 bg-light border border-danger rounded">
+        <div class="d-flex align-items-center mb-2">
+          <mat-icon class="text-danger me-2">delete_outline</mat-icon>
+          <strong class="text-danger">Médias marqués pour suppression ({{ getDeletedMedia().length }})</strong>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <div *ngFor="let media of getDeletedMedia(); let i = index"
+            class="position-relative thumb-container deleted-media">
+
+            <!-- Affichage Vidéo -->
+            <div *ngIf="isVideo(media)" class="position-relative">
+              <video [src]="media.url" class="rounded border shadow-sm thumb-media"
+                style="filter: grayscale(100%) brightness(0.5);"></video>
+            </div>
+
+            <!-- Affichage Image -->
+            <img *ngIf="!isVideo(media)" [src]="media.url" class="rounded border border-danger shadow-sm thumb-media"
+              style="filter: grayscale(100%) brightness(0.5);">
+
+            <!-- Badge Supprimé -->
+            <span class="badge bg-danger position-absolute top-0 start-0 m-1" style="font-size: 9px; z-index: 5;">
+              Supprimé
+            </span>
+
+            <!-- Bouton Restaurer -->
+            <button type="button" class="btn-restore" (click)="restoreMedia(imagesBase64.indexOf(media))"
+              title="Restaurer ce média">
+              <mat-icon>restore</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <small class="text-muted d-block mt-2">
+          <mat-icon class="align-middle" style="font-size: 14px; width: 14px; height: 14px;">info</mat-icon>
+          Ces médias ne seront pas sauvegardés. Cliquez sur <mat-icon class="align-middle"
+            style="font-size: 14px;">restore</mat-icon> pour les restaurer.
+        </small>
+      </div>
+
+      <!-- Info helper -->
+      <small class="text-muted d-block mt-2">
+        <mat-icon class="align-middle" style="font-size: 16px; width: 16px; height: 16px;">info</mat-icon>
+        Vous pouvez supprimer les médias existants ou en ajouter de nouveaux.
+      </small>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="border-top pt-2">
+  <button mat-button (click)="onCancel()">Annuler</button>
+  <button mat-raised-button color="primary" [disabled]="!activityForm.valid" (click)="onSave()">
+    <mat-icon class="me-1">{{ isEditMode ? 'save' : 'add_circle' }}</mat-icon>
+    {{ isEditMode ? 'Mettre à jour' : 'Enregistrer' }}
+  </button>
+</mat-dialog-actions>

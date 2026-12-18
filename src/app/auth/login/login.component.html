@@ -1,0 +1,107 @@
+<div class="valala-login" [style.background-image]="'url(assets/images/login-bg.jpg)'">
+  <div class="overlay"></div>
+
+  <div class="container min-h-screen flex items-center justify-center p-4">
+    <div class="login-card">
+
+      <!-- ==============================
+           PANNEAU HÉRO (gauche)
+      ============================== -->
+      <div class="hero-panel">
+
+        <!-- Logo -->
+        <a [routerLink]="['']" class="hero-logo-link">
+          <img src="assets/images/logo2.png" alt="Logo Valala" />
+        </a>
+
+        <!-- Texte central -->
+        <div class="hero-body">
+          <span class="hero-tag">Association · Madagascar</span>
+          <h2 class="hero-title">
+            Valala iray <em>ifanapahana</em>...
+          </h2>
+          <p class="hero-desc">
+            Parce que chaque geste compte, rejoignez notre communauté d'entraide et de partage.
+          </p>
+        </div>
+
+        <!-- Pied de panneau -->
+        <span class="hero-footer">© 2026 Valala Iray Ifanapahana</span>
+
+      </div>
+
+      <!-- ==============================
+           PANNEAU FORMULAIRE (droite)
+      ============================== -->
+      <div class="form-panel">
+        <form (submit)="login()" novalidate>
+
+          <h1 class="form-title">Tonga soa !</h1>
+          <p class="form-sub">Connectez-vous pour continuer l'aventure.</p>
+
+          <!-- Email -->
+          <div class="input-group">
+            <label class="label-custom" for="email">E-mail ou Utilisateur</label>
+            <div class="input-wrapper">
+              <mat-icon>person_outline</mat-icon>
+              <input [(ngModel)]="email" name="email" id="email" type="text" placeholder="ex: rabe@mail.mg" required
+                autocomplete="username" />
+            </div>
+          </div>
+
+          <!-- Mot de passe -->
+          <div class="input-group">
+            <label class="label-custom" for="password">Mot de passe</label>
+            <div class="input-wrapper">
+              <mat-icon>lock_outline</mat-icon>
+              <input [(ngModel)]="password" name="password" id="password" [type]="showPassword ? 'text' : 'password'"
+                placeholder="••••••••" required autocomplete="current-password" />
+              <!-- Toggle visibilité mot de passe -->
+              <button type="button" class="password-toggle" (click)="showPassword = !showPassword"
+                [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">
+                <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+            </div>
+          </div>
+
+          <!-- Se souvenir + Oublié -->
+          <div class="form-row">
+            <label class="checkbox-container">
+              <input type="checkbox" id="remember_me" name="remember_me">
+              <span class="checkmark"></span>
+              Se souvenir de moi
+            </label>
+            <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+          </div>
+
+          <!-- Bouton connexion -->
+          <button class="btn-submit" type="submit" [disabled]="isLoading">
+            <span *ngIf="!isLoading">Se connecter</span>
+            <span *ngIf="isLoading" class="btn-loader">
+              <mat-icon class="spin">autorenew</mat-icon>
+              Connexion...
+            </span>
+          </button>
+
+          <!-- Connexion Google -->
+          <div class="divider"><span>ou</span></div>
+          <div id="googleBtn" class="google-btn-wrapper"></div>
+
+        </form>
+
+        <!-- Pied de formulaire -->
+        <div class="form-footer">
+          <p>
+            Pas encore membre ?
+            <a routerLink="/auth/signup" class="link-primary">Créer un compte</a>
+          </p>
+          <a [routerLink]="['/']" class="back-home">
+            <mat-icon>keyboard_backspace</mat-icon>
+            Retour à l'accueil
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,222 @@
+// --- Variables de couleurs ---
+$primary-color: #e67e22;    // Orange terre cuite (Madagascar)
+$secondary-color: #27ae60;  // Vert nature
+$dark-blue: #2c3e50;        // Bleu Artelia / Professionnel
+$light-bg: #f9f9f9;
+$white: #ffffff;
+$text-dark: #333;
+$transition: all 0.3s ease-in-out;
+
+.ludotheque-container {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: $text-dark;
+  line-height: 1.6;
+
+  // --- Header & Hero ---
+  .hero-section {
+    height: 60vh;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $white;
+    text-align: center;
+
+    .hero-overlay {
+      background: rgba(0, 0, 0, 0.45);
+      padding: 3rem;
+      border-radius: 15px;
+      backdrop-filter: blur(3px); // Petit effet de flou moderne
+
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      }
+
+      .location {
+        font-size: 1.2rem;
+        i { color: $primary-color; margin-right: 8px; }
+      }
+    }
+  }
+
+  // --- Structure des sections ---
+  .section {
+    padding: 5rem 10%;
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    &.bg-light { background-color: $light-bg; }
+  }
+
+  .badge {
+    background: $primary-color;
+    color: $white;
+    padding: 6px 18px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  // --- Grilles et Layouts ---
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+
+    @media (max-width: 768px) { grid-template-columns: 1fr; }
+
+   .image-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+
+    .video-background {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 20px 20px 0 $primary-color; // Rappel de la couleur orange
+      object-fit: cover; // Pour s'assurer que la vidéo remplit bien son cadre
+      display: block;
+    }
+  }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      li {
+        margin-bottom: 1rem;
+        i { color: $primary-color; margin-right: 10px; }
+      }
+    }
+  }
+
+  // --- Cartes de Vision ---
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+
+    .feature-card {
+      background: $white;
+      padding: 3rem 2rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      transition: $transition;
+
+      &:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      }
+
+      i {
+        font-size: 3rem;
+        color: $secondary-color;
+        margin-bottom: 1.5rem;
+      }
+
+      h3 { color: $dark-blue; margin-bottom: 1rem; }
+    }
+  }
+
+  // --- Piliers (Images avec Overlay) ---
+  .pillars-container {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+
+    .pillar {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      height: 350px;
+      cursor: pointer;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .pillar-text {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0,0,0,0.9));
+        color: $white;
+        padding: 2rem 1.5rem;
+        transform: translateY(20px);
+        transition: $transition;
+      }
+
+      &:hover {
+        img { transform: scale(1.1); }
+        .pillar-text { transform: translateY(0); }
+      }
+    }
+  }
+
+  // --- Section Artelia ---
+  .artelia-card {
+    background: $dark-blue;
+    color: $white;
+    padding: 4rem;
+    border-radius: 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    h2 { color: $white; }
+
+    .needs {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin: 2rem 0;
+
+      .need-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        i { font-size: 2rem; color: $primary-color; }
+      }
+    }
+
+    .btn-contact {
+      background: $secondary-color;
+      color: $white;
+      border: none;
+      padding: 1.2rem 3rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: $transition;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+
+      &:hover {
+        background: darken($secondary-color, 10%);
+        transform: scale(1.05);
+      }
+    }
+  }
+}

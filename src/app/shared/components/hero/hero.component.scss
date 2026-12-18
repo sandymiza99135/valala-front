@@ -1,0 +1,87 @@
+/* --- 1. HEADER (Base) --- */
+.ll_header {
+  height: 70px; // Hauteur fixe pour faciliter les calculs
+  background-color: #F4F1EA;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+
+  @media (max-width: 991px) {
+    height: 60px; // Header plus fin sur mobile
+  }
+}
+
+/* --- 2. SECTION HERO / PAGE HEADER --- */
+.page-header {
+  position: fixed;
+  top: 100px; /* Aligné exactement sous le header desktop */
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  //height: 120px !important;
+  margin-top: 30px;
+  /* Style visuel */
+  background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+  border-bottom: 1px solid #eee;
+  padding: 2rem 0;
+  transition: all 0.3s ease;
+  
+  @media (max-width: 991px) {
+    margin-top: -50px;
+    height: 140px;
+    top: 140px; /* Aligné sous le header mobile */
+    padding: 1rem 0; /* Réduction du padding pour gagner de la place */
+  }
+
+  // Support pour le contenu injecté via innerHTML (span jaune, etc.)
+  ::ng-deep {
+    span { color: #ffc107; font-weight: bold; }
+    strong { text-decoration: underline; }
+  }
+}
+
+/* --- 3. TYPOGRAPHIE ET ÉLÉMENTS --- */
+h1.display-4 {
+  letter-spacing: -1px;
+  color: #212529;
+  font-size: 2.2rem;
+  margin-bottom: 0;
+
+  @media (max-width: 991px) {
+    font-size: 1.3rem; // Titre beaucoup plus compact sur mobile
+  }
+}
+
+.lead {
+  font-size: 1rem;
+  line-height: 1.4;
+
+  @media (max-width: 991px) {
+    font-size: 0.85rem;
+    // On limite à 2 lignes sur mobile pour éviter de masquer tout l'écran
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+.title-separator {
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #0d6efd, #6610f2);
+  border-radius: 2px;
+  
+  @media (max-width: 991px) {
+    margin-top: 5px !important;
+    margin-bottom: 5px !important;
+    height: 3px;
+  }
+}
+
+.bg-primary-soft {
+  background-color: rgba(13, 110, 253, 0.1) !important;
+  font-size: 0.7rem; // Badge plus petit sur mobile
+}

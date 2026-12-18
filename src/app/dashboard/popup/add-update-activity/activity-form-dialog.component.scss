@@ -1,0 +1,166 @@
+.dialog-content {
+  min-width: 500px;
+  max-width: 800px;
+  max-height: 80vh;
+  overflow-y: auto;
+  
+  @media (max-width: 768px) {
+    min-width: 300px;
+  }
+}
+
+.activity-form {
+  padding: 1rem 0;
+}
+
+// Zone d'upload
+.upload-zone {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+
+  &:hover {
+    background: #e9ecef;
+    border-color: #0d6efd !important;
+    transform: translateY(-2px);
+  }
+
+  mat-icon {
+    opacity: 0.5;
+  }
+}
+
+// Aperçu des médias
+.media-preview-section {
+  .media-preview-item {
+    position: relative;
+    background: #000;
+    aspect-ratio: 1;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    img, video {
+      display: block;
+    }
+
+    .video-preview-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+
+      video {
+        filter: brightness(0.7);
+      }
+
+      .video-overlay {
+        pointer-events: none;
+        opacity: 0.9;
+      }
+    }
+
+    // Boutons overlay
+    button {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 10;
+    }
+
+    &:hover button {
+      opacity: 1;
+    }
+
+    // Badges
+    .badge {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.5rem;
+
+      .small-icon {
+        font-size: 1rem;
+        width: 1rem;
+        height: 1rem;
+        vertical-align: middle;
+      }
+    }
+  }
+}
+
+// Styles Material
+::ng-deep {
+  .mat-form-field {
+    width: 100%;
+  }
+
+  .mat-dialog-title {
+    margin: 0;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+    font-weight: 600;
+  }
+
+  .mat-dialog-content {
+    padding: 1.5rem !important;
+  }
+
+  .mat-dialog-actions {
+    margin: 0;
+    padding: 1rem 1.5rem;
+  }
+}
+
+// Utilitaires
+.object-fit-cover {
+  object-fit: cover;
+}
+
+.z-3 {
+  z-index: 3;
+}
+
+// Animations
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.media-preview-item {
+  animation: slideIn 0.3s ease;
+}
+.thumb-container {
+  overflow: visible !important; // Important pour voir le bouton qui dépasse à droite
+  
+  .btn-remove {
+    background-color: #f44336; // Rouge
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    border: 2px solid white; // Un contour blanc pour bien le détacher
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    cursor: pointer;
+    padding: 0;
+
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+
+    &:hover {
+      background-color: #d32f2f;
+      transform: scale(1.1);
+    }
+  }
+}

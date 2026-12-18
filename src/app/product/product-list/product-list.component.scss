@@ -1,0 +1,75 @@
+.search-section {
+  animation: slideDown 0.3s ease-out;
+  overflow: hidden;
+}
+.bloc-content {
+  padding-top:30px ;
+  margin-top: 250px;
+}
+.btnsearch{
+  float: right;
+}
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.item-chip {
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 4px; /* Un peu plus carré pour un look "liste" */
+  background-color: #f0f7ff !important;
+  border-color: #cfe2ff !important;
+}
+
+.pack-items-preview {
+  background: #fafafa;
+  padding: 10px;
+  border-radius: 8px;
+  border-left: 3px solid #0d6efd;
+}
+
+.product-card {
+  border-radius: 15px;
+  transition: all 0.3s ease;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08) !important;
+  }
+}
+
+.product-img-container {
+  position: relative;
+  padding-top: 100%;
+  overflow: hidden;
+  border-radius: 15px 15px 0 0;
+  img {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover;
+  }
+}
+
+.animate__fadeIn {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+

@@ -1,0 +1,458 @@
+// =============================================
+// VARIABLES (identiques au login)
+// =============================================
+$green-primary: #2D5F2E;
+$green-dark:    #1a3d1b;
+$green-xdark:   #0f2610;
+$green-light:   rgba(45, 95, 46, 0.1);
+$transition:    cubic-bezier(0.4, 0, 0.2, 1);
+
+// =============================================
+// WRAPPER GLOBAL — partagé avec login
+// =============================================
+.valala-login {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  min-height: 100vh;
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+    z-index: 1;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+// =============================================
+// CARTE — signup : héro à DROITE
+// =============================================
+.login-card {
+  display: flex;
+  flex-direction: row; // formulaire gauche, héro droite
+  width: 100%;
+  max-width: 920px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
+  animation: fadeInUp 0.55s $transition both;
+
+  @media (max-width: 767px) {
+    flex-direction: column-reverse; // héro en bas sur mobile
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// =============================================
+// PANNEAU HÉRO (droite)
+// =============================================
+.hero-panel {
+  width: 40%;
+  padding: 44px 38px;
+  background: linear-gradient(
+    160deg,
+    $green-primary 0%,
+    $green-dark    55%,
+    $green-xdark   100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -70px; right: -70px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; left: -50px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    pointer-events: none;
+  }
+
+  @media (max-width: 767px) {
+    width: 100%;
+    padding: 32px 28px;
+    min-height: 180px;
+  }
+}
+
+.hero-logo-link {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+
+  img {
+    width: 52px; height: 52px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: background 0.2s ease;
+
+    &:hover { background: rgba(255, 255, 255, 0.2); }
+  }
+}
+
+.hero-body   { position: relative; z-index: 1; }
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: rgba(180, 240, 180, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 5px 14px;
+  margin-bottom: 18px;
+}
+
+.hero-title {
+  font-size: 1.6rem; font-weight: 800;
+  color: #fff; line-height: 1.3;
+  margin-bottom: 16px;
+  font-style: italic; letter-spacing: -0.01em;
+
+  em { color: rgba(180, 240, 180, 0.9); font-style: normal; }
+}
+
+.hero-desc {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.72;
+}
+
+.hero-footer {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.28);
+  position: relative; z-index: 1;
+}
+
+// =============================================
+// PANNEAU FORMULAIRE (gauche)
+// =============================================
+.form-panel {
+  width: 60%;
+  background: #fff;
+  padding: 40px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-height: 100vh;
+  overflow-y: auto;
+
+  // Scrollbar discrète
+  scrollbar-width: thin;
+  scrollbar-color: rgba($green-primary, 0.2) transparent;
+
+  &::-webkit-scrollbar       { width: 4px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { background: rgba($green-primary, 0.2); border-radius: 4px; }
+
+  @media (max-width: 1024px) { padding: 36px 32px; }
+  @media (max-width: 767px)  { width: 100%; padding: 32px 24px; max-height: none; }
+}
+
+.form-title {
+  font-size: 1.75rem; font-weight: 800;
+  color: #111; margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+
+.form-sub {
+  font-size: 0.88rem; color: #aaa;
+  margin-bottom: 26px;
+}
+
+// =============================================
+// CHAMPS DE SAISIE
+// =============================================
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.label-custom {
+  display: block;
+  font-size: 0.68rem; font-weight: 700;
+  color: #555; text-transform: uppercase;
+  letter-spacing: 0.09em; margin-bottom: 7px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #f4f6f4;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  padding: 0 14px;
+  transition: border-color 0.25s ease,
+              background 0.25s ease,
+              box-shadow 0.25s ease;
+
+  mat-icon {
+    color: $green-primary;
+    opacity: 0.6;
+    margin-right: 10px;
+    font-size: 20px;
+    flex-shrink: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  input {
+    background: transparent;
+    border: none;
+    height: 48px;
+    width: 100%;
+    outline: none;
+    font-size: 0.92rem;
+    color: #222;
+
+    &::placeholder { color: #bbb; }
+  }
+
+  &:focus-within {
+    border-color: $green-primary;
+    background: #fff;
+    box-shadow: 0 0 0 4px $green-light;
+
+    mat-icon { opacity: 1; }
+  }
+
+  // Erreur de validation
+  &.has-error {
+    border-color: #e74c3c;
+    background: #fff5f5;
+    box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.08);
+
+    mat-icon { color: #e74c3c; opacity: 1; }
+  }
+}
+
+// Message d'erreur de champ
+.field-error {
+  font-size: 0.72rem;
+  color: #e74c3c;
+  margin-top: 5px;
+  padding-left: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  &::before {
+    content: '!';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #e74c3c;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+}
+
+// Toggle visibilité mot de passe
+.password-toggle {
+  background: none; border: none; cursor: pointer;
+  padding: 0; display: flex; align-items: center;
+  color: #bbb; transition: color 0.2s ease;
+  flex-shrink: 0; margin-left: 6px;
+
+  mat-icon { font-size: 20px; }
+  &:hover { color: $green-primary; }
+}
+
+// =============================================
+// INDICATEUR DE FORCE DU MOT DE PASSE
+// =============================================
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 7px;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 4px;
+  background: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.35s ease, background 0.35s ease;
+
+  &.weak   { background: #e74c3c; }
+  &.fair   { background: #e67e22; }
+  &.good   { background: #f1c40f; }
+  &.strong { background: $green-primary; }
+}
+
+.strength-label {
+  font-size: 0.7rem; font-weight: 700;
+  white-space: nowrap;
+
+  &.weak   { color: #e74c3c; }
+  &.fair   { color: #e67e22; }
+  &.good   { color: #d4a017; }
+  &.strong { color: $green-primary; }
+}
+
+// =============================================
+// CHECKBOX CGU
+// =============================================
+.checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #888;
+  user-select: none;
+
+  input {
+    position: absolute;
+    opacity: 0; cursor: pointer;
+    width: 0; height: 0;
+  }
+
+  .checkmark {
+    width: 18px; height: 18px;
+    min-width: 18px;
+    background: #f0f0f0;
+    border: 1.5px solid #ddd;
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    &::after {
+      content: '';
+      width: 5px; height: 9px;
+      border: 2px solid #fff;
+      border-top: none; border-left: none;
+      transform: rotate(45deg) translateY(-1px);
+      display: none;
+    }
+  }
+
+  &:hover .checkmark {
+    border-color: $green-primary;
+    background: rgba($green-primary, 0.05);
+  }
+
+  input:checked ~ .checkmark {
+    background: $green-primary;
+    border-color: $green-primary;
+
+    &::after { display: block; }
+  }
+}
+
+// =============================================
+// BOUTON SOUMETTRE
+// =============================================
+.btn-submit {
+  width: 100%; height: 52px;
+  background: $green-primary;
+  color: #fff; font-weight: 800;
+  font-size: 1rem; border: none;
+  border-radius: 12px; cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background 0.25s ease,
+              transform 0.15s ease,
+              box-shadow 0.25s ease;
+  box-shadow: 0 8px 22px rgba(45, 95, 46, 0.28);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+
+  &:hover:not(:disabled) {
+    background: $green-dark;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(45, 95, 46, 0.32);
+  }
+
+  &:active:not(:disabled) { transform: translateY(0); }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.btn-loader {
+  display: flex; align-items: center; gap: 8px;
+}
+
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+// =============================================
+// PIED DE FORMULAIRE
+// =============================================
+.form-footer {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #f0f0f0;
+  text-align: center;
+
+  p { font-size: 13px; color: #999; margin-bottom: 12px; }
+}
+
+.link-primary {
+  color: $green-primary;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover { color: $green-dark; text-decoration: underline; }
+}
+
+.back-home {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; color: #c0c0c0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+  &:hover { color: $green-primary; }
+}

@@ -1,0 +1,69 @@
+.footer-humanitaire {
+    
+    background: linear-gradient(135deg, #1b3022 0%, #0d1a12 100%);
+    //background: #006064;
+
+    color: white;
+}
+
+.text-accent { color: #8db596; }
+
+/* Liens avec animation */
+.footer-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+.footer-links a:hover {
+    color: #8db596;
+    transform: translateX(8px);
+}
+
+/* Barre de Newsletter Moderne */
+.newsletter-box {
+    display: flex;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 6px;
+}
+.newsletter-box input {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    flex-grow: 1;
+    outline: none;
+}
+.newsletter-box button {
+    background: #d4a373; /* Couleur terre/sable */
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 8px 25px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.newsletter-box button:hover {
+    background: #bc8e5f;
+    transform: scale(1.05);
+}
+
+.social-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;         /* On transforme aussi le bouton en flex */
+    align-items: center;    /* Centre l'icône verticalement */
+    justify-content: center; /* Centre l'icône horizontalement */
+    color: white;
+    transition: 0.3s ease;
+}
+
+.social-btn:hover {
+    background: #8db596; /* Changement de couleur au survol */
+    transform: scale(1.1);
+}

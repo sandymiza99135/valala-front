@@ -1,0 +1,53 @@
+@use '@angular/material' as mat;
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@include mat.core();
+
+$lieb-primary: mat.define-palette(mat.$green-palette, 700, A400, A700);
+$lieb-accent: mat.define-palette(mat.$deep-orange-palette, 500, 400, A700);
+$lieb-warn: mat.define-palette(mat.$yellow-palette, 700, 500, A700);
+
+$lieb-theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $lieb-primary,
+      accent: $lieb-accent,
+      warn: $lieb-warn
+    )
+  )
+);
+
+@include mat.all-component-themes($lieb-theme);
+
+/* Imports Tailwind - Assure-toi qu'il n'y a pas de "~" ici */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Ton dossier local - Vérifie si des "~" sont présents à l'intérieur de ces fichiers */
+@import 'assets/scss';
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Helvetica Neue', sans-serif;
+}
+
+.bg-light {
+  background-color: #fbfbfb;
+}
+
+// Contact page google map
+.ll-google-map {
+  .map-container {
+    width: 100% !important;
+    height: 400px !important;
+    // La règle "color-adjust" (si besoin) s'écrit comme ceci désormais :
+    print-color-adjust: exact; 
+    -webkit-print-color-adjust: exact;
+  }
+}

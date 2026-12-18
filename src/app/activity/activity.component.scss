@@ -1,0 +1,113 @@
+/* --- SECTION FILTRES --- */
+.filter-section {
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+  border: 1px solid #eee;
+  transition: all 0.3s ease-in-out;
+}
+
+.filter-chip {
+  background: #f8f9fa;
+  border: 1px solid #eee;
+  color: #555;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover {
+    background: #e9ecef;
+    transform: translateY(-2px);
+  }
+
+  &.active {
+    background-color: #0d6efd;
+    color: white !important;
+    border-color: #0d6efd;
+    box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+  }
+}
+
+/* --- GRILLE ET ESPACEMENT --- */
+.main-activities-grid {
+  /* 220px permet de laisser la place au Header (70px) + Hero (~150px) */
+  margin-top: 300px !important; 
+  padding-bottom: 50px;
+
+  @media (max-width: 991px) {
+    margin-top: 250px !important;
+  }
+}
+
+/* --- CARTES ET IMAGES --- */
+.hover-card {
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+  }
+}
+
+.activity-img {
+  height: 260px;
+  object-fit: cover;
+  @media (max-width: 768px) { height: 200px; }
+}
+
+/* --- GALERIE MINIATURES --- */
+.mini-gallery-item {
+  position: relative;
+  width: 55px; 
+  height: 55px;
+  cursor: pointer;
+
+  .thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    
+    &.active-thumb { 
+      border-color: #0d6efd;
+      transform: scale(0.9);
+    }
+  }
+}
+
+.more-photos-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+/* --- TYPOGRAPHIE --- */
+.line-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 3em;
+  line-height: 1.5;
+}
+
+/* --- ANIMATION --- */
+.fadeIn {
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

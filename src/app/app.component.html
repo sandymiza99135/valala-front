@@ -1,0 +1,22 @@
+<!-- <ll-loader [center]="true"></ll-loader> -->
+<!-- <div *ngIf="loadingService.isLoading$ | async" class="loading-container">
+  <mat-progress-spinner mode="indeterminate" color="primary"></mat-progress-spinner>
+  <p>Chargement en cours...</p>
+</div> -->
+<div *ngIf="loadingService.isLoading$ | async" class="modern-loader-overlay">
+  <div class="loader-content">
+    <div class="morphing-shape">
+      <!-- <div class="inner-icon">V</div> -->
+      <img src="assets/images/logo.png" alt="Logo" class="img-fluid" />
+    </div>
+    <div class="loading-text-container">
+      <p class="main-text">Action en cours</p>
+      <div class="dots-container">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </div>
+</div>
+<router-outlet></router-outlet>

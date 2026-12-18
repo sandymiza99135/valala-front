@@ -1,0 +1,83 @@
+<div class="bloc-content">
+  <button (click)="toggleSearch()" class="btnsearch btn btn-link text-dark">
+    <mat-icon>{{ isSearchVisible ? 'close' : 'search' }}</mat-icon>
+  </button>
+  <div class="search-section bg-light" *ngIf="isSearchVisible">
+    <div class="container py-3 px-4">
+      <div class="card border-0 shadow-sm p-2 search-card-floating mx-auto" style="max-width: 500px;">
+        <div class="input-group mb-0">
+          <span class="input-group-text bg-white border-end-0"><mat-icon>search</mat-icon></span>
+          <input type="text" name="search" [(ngModel)]="search" (ngModelChange)="onSearch()"
+            class="form-control border-start-0 py-2 shadow-none" placeholder="Rechercher un produit..." focus="true">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container py-5 px-4">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-5 justify-content-center">
+      <div class="col" *ngFor="let product of products">
+        <div class="card h-100 border-0 shadow-sm product-card bg-white">
+
+          <div class="product-img-container">
+            <img [src]="product.main_image" class="card-img-top" [alt]="product.name">
+            <div class="rating-badge-overlay">
+              <span *ngIf="product.is_pack" class="badge bg-primary text-white shadow-sm mb-2">
+                <mat-icon>auto_awesome_motion</mat-icon> PACK
+              </span>
+              <span class="badge bg-white text-dark shadow-sm">
+                <mat-icon class="text-warning">star</mat-icon> 4.5
+              </span>
+            </div>
+          </div>
+
+          <div class="card-body p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <h5 class="card-title fw-bold text-dark mb-0 line-clamp-2">
+                {{ product.name }}
+              </h5>
+              <button *ngIf="product.is_pack" class="btn btn-sm btn-outline-primary border-0 rounded-circle"
+                (click)="togglePackContent(product)"
+                [title]="product.showPackContent ? 'Masquer le contenu' : 'Afficher le contenu'">
+                <mat-icon>{{ product.showPackContent ? 'expand_less' : 'expand_more' }}</mat-icon>
+              </button>
+            </div>
+
+            <div *ngIf="product.is_pack && product.showPackContent"
+              class="pack-items-preview mb-3 animate__animated animate__fadeIn">
+              <h6 class="text-muted small fw-bold text-uppercase mb-2" style="font-size: 0.7rem;">Inclus dans ce pack :
+              </h6>
+              <div class="d-flex flex-wrap gap-1">
+                <span *ngFor="let item of product.pack_contents" class="badge bg-light text-primary border item-chip">
+                  {{ item.name }}
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+              <div class="price-info">
+                <small class="text-muted d-block fw-bold" style="font-size: 0.65rem;">
+                  {{ product.original_price ? 'PRIX PACK' : 'PRIX' }}
+                </small>
+                <div class="d-flex align-items-baseline gap-2">
+                  <span class="h4 fw-bold text-dark mb-0">€{{ product.price }}</span>
+                  <small *ngIf="product.original_price" class="text-muted text-decoration-line-through small">
+                    €{{ product.original_price }}
+                  </small>
+                </div>
+              </div>
+              <button class="btn btn-warning rounded-pill px-4 fw-bold shadow-sm btn-sm" (click)="goToDetails(product)">
+                Voir détails
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<app-pagination [currentPage]="currentPage" [totalPages]="totalPages" (pageChanged)="goToPage($event)">
+</app-pagination>
